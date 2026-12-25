@@ -52,6 +52,8 @@ Microsoft Rocketbox: <https://github.com/microsoft/Microsoft-Rocketbox>. Gonzale
 
 `vendor/vrpai-web-engine-1.2.0.tgz` 是自研三维引擎编译好的网页包，MIT。包里的 `NOTICE` 列出它用到的第三方代码。The prebuilt web package of our own 3D engine, MIT. `NOTICE` inside the package lists the third-party code it contains.
 
+`web/assets/warm/*.json` 是从这个包里取出的着色器清单，许可和声明与包相同。Shader lists taken from the same package, under the same license and notices.
+
 ## MIT License
 
 适用于上面标 MIT 的各项，版权行见各自的表格。Applies to the items marked MIT above, each with the copyright line given there.

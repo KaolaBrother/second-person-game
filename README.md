@@ -40,6 +40,16 @@ Open <http://localhost:8080> and pick a game. `Ctrl+C` stops the server. If the 
 | 最后一眼 · Last Look | `W` `S` 进退，`K`、右键或左 `Shift` 格挡，`J`、左键或空格出剑 · `W` `S` step, `K`, right mouse or left `Shift` to block, `J`, left mouse or `Space` to strike |
 | 都能用 · Everywhere | 任意键开始，`R` 重来，`Esc` 回到选择页 · any key starts, `R` restarts, `Esc` returns to the menu |
 
+手机和平板 · Phones and tablets：触屏上会自动出现按钮，竖着横着都能玩，需要 iOS 26 或更新。On-screen buttons appear on touch devices, in portrait or landscape. iOS 26 or newer is required.
+
+| 游戏 · Game | 屏幕按钮 · Buttons |
+|---|---|
+| 盲区 · Blind Spot | 左边摇杆走动，右边快走、拿文件 · stick to move, walk fast, take the file |
+| 甩掉你自己 · Shake Yourself Off | 左手方向，右手油门、刹车、手刹 · steer on the left, gas, brake and handbrake on the right |
+| 最后一眼 · Last Look | 左手进退，右手格挡、出剑 · step on the left, block and strike on the right |
+
+在 Safari 和 iPhone 上，第一次打开每个游戏要先准备画面，会显示百分比，之后就快了。On Safari and iPhone the first launch of each game prepares its shaders and shows a percentage; later launches are fast.
+
 怎么赢 · How to win:
 
 - **盲区**：走到走廊尽头拿文件。守卫的手电照不到你，你就看不见自己，只能听脚步声。跟在他背后走，他要回头时躲进墙上的凹处，等他走过去再出来。被看清就输了。Reach the end of the corridor and take the file. While the guard's torch misses you, you cannot see yourself and have only your footsteps. Follow behind him, hide in a recess in the wall before he turns back, and come out once he has passed. Being seen clearly loses.

@@ -5,6 +5,8 @@ import { v } from './math.js';
 const base = new URL('../../', import.meta.url);
 export const asset = (p) => new URL('assets/' + p, base).href;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let woke = 0; document.addEventListener('visibilitychange', () => { woke = performance.now(); });
+const late = (from) => !document.hidden && performance.now() > Math.max(from, woke) + 20000;
 export class Engine {
   constructor(canvas) { this.canvas = canvas; this.stage = new Stage(); this.people = []; this.wasm = wasm; }
   async start(o) {
@@ -25,7 +27,7 @@ export class Engine {
   }
   async person(url, name) {
     const buf = new Uint8Array(await (await fetch(url)).arrayBuffer()), first = wasm.get_loaded_glb_count(), r = JSON.parse(wasm.import_glb_bytes(buf, name, true));
-    const end = performance.now() + 20000; while (wasm.get_loaded_glb_count() < first + r.count) { if (performance.now() > end) throw new Error('person ' + name); wasm.pump_render_frame?.(); await wait(20); }
+    const from = performance.now(); while (wasm.get_loaded_glb_count() < first + r.count) { if (late(from)) throw new Error('person ' + name); wasm.pump_render_frame?.(); await wait(20); }
     const p = { name, root: r.root.id, ids: r.entities.map((e) => e.id), names: r.entities.map((e) => e.name), clips: Object.fromEntries(r.animations.map((a, i) => [a.name, { i, d: a.duration }])), first, count: r.count, last: '' };
     this.people.push(p); return p;
   }
@@ -43,8 +45,8 @@ export class Engine {
   resize(w, h) { this.canvas.width = w; this.canvas.height = h; wasm.resize_renderer?.(w, h); }
   camera(eye, at, up, fov) { wasm.set_camera_look_at(...eye, ...at, ...up, fov); }
   async frame(t) {
-    this.stage.push(wasm); const k = wasm.seek_scene_time(t), end = performance.now() + 20000;
-    wasm.pump_render_frame(); while (wasm.get_applied_scene_time_ticket() < k) { if (performance.now() > end) throw new Error('late'); await wait(0); wasm.pump_render_frame(); }
-    while (wasm.frame_draws_left() > 0) { if (performance.now() > end) throw new Error('unfinished'); wasm.pump_render_frame(); }
+    this.stage.push(wasm); const k = wasm.seek_scene_time(t), from = performance.now();
+    wasm.pump_render_frame(); while (wasm.get_applied_scene_time_ticket() < k) { if (late(from)) throw new Error('late'); await wait(0); wasm.pump_render_frame(); }
+    const end = performance.now() + 20000; while (wasm.frame_draws_left() > 0) { if (performance.now() > end) throw new Error('unfinished'); wasm.pump_render_frame(); }
   }
 }
