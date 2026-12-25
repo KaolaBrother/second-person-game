@@ -1,24 +1,23 @@
-second-person-stealth
-Copyright (c) 2026 KaolaBrother <https://github.com/KaolaBrother/second-person-stealth>
+second-person-game
+Copyright (c) 2026 KaolaBrother <https://github.com/KaolaBrother/second-person-game>
 
-Required Notice: Copyright (c) 2026 KaolaBrother (https://github.com/KaolaBrother/second-person-stealth)
+Required Notice: Copyright (c) 2026 KaolaBrother (https://github.com/KaolaBrother/second-person-game)
 
 Source available. Free for non-commercial use. Commercial use requires the author's permission.
 源码公开 · 非商业用途免费 · 商业使用须经作者授权
 
-second-person-stealth is licensed under the PolyForm Noncommercial License 1.0.0 below. It is
+second-person-game is licensed under the PolyForm Noncommercial License 1.0.0 below. It is
 source-available, not an OSI-approved open-source license. You may use, copy, modify and share
 it for any noncommercial purpose. Commercial use is not licensed under these terms and requires
 the author's permission. To ask for a commercial license, contact KaolaBrother on GitHub
 (https://github.com/KaolaBrother) or open an issue at
-https://github.com/KaolaBrother/second-person-stealth/issues.
+https://github.com/KaolaBrother/second-person-game/issues.
 
-second-person-stealth 采用下方的 PolyForm Noncommercial License 1.0.0 许可证，属于源码公开
+second-person-game 采用下方的 PolyForm Noncommercial License 1.0.0 许可证，属于源码公开
 （source-available）许可证，而非 OSI 认定的开源许可证。非商业用途可以自由使用、复制、修改与分享；
 任何商业用途不在本许可范围内，须事先获得作者授权，请通过 GitHub 联系 KaolaBrother 或提交 Issue。
 
-Third-party components in this repository (for example the packages under node_modules/,
-including three.js) remain under their own licenses.
+Third-party components in this repository remain under their own licenses.
 第三方组件仍适用各自的许可证。
 
 The summary above is for convenience; the license text below governs.
