@@ -1,0 +1,25 @@
+import { v, q, clamp, lerp, PI } from '../core/math.js';
+import { asset } from '../core/engine.js';
+import { materials, world, sway } from './world.js';
+import { code, lids } from './fx.js';
+import { DT, NEAR } from './sim.js';
+const SUN = v.norm([0.42, 0.20, 0.88]), TURN = [0, 1, 0, 0], Z4 = [0, -50, 0, 1];
+export class DuelView {
+  constructor(E, tr) { this.E = E; this.tr = tr; }
+  config(o = {}) { this.W = world(this.E.stage.root); return { bg: [0.5, 0.52, 0.57], sky: 'sky/overcast.hdr', env: 0.62, exposure: 0.92, sun: { dir: v.mul(SUN, -1), color: [1, 0.74, 0.50], i: 3.4, shadow: true }, shadow: { map_size: 4096, bias: -0.0005, near: 1, far: 60, camera_left: -11, camera_right: 11, camera_top: 11, camera_bottom: -11 }, lights: { p: 2, s: 1 }, shadowSpots: 0, mats: materials(), near: 0.05, far: 420, bloom: { threshold: 1.0, strength: 0.30, radius: 0.6 }, gtao: { radius: 0.4 }, ...o }; }
+  async load() { this.foe = await this.E.person(asset('people/rival.glb'), 'rival'); this.you = await this.E.person(asset('people/swordsman.glb'), 'swordsman'); }
+  async draw(sim, s, t, o = {}) {
+    const E = this.E, asp = o.aspect || 0.5625, ti = s.t + 60, Y = sim.put(s, 'you'), F = sim.put(s, 'foe'), tm = (w, c, x) => sim.time(w, c, x);
+    E.pose(this.foe, [0, 0, 0], [0, 0, 0, 1], sim.F.a, tm('foe', sim.F.a, s.ft), sim.F.b, tm('foe', sim.F.b, s.fb), s.fw); E.pose(this.you, [0, 0, s.d], TURN, sim.Y.a, tm('you', sim.Y.a, s.yt), sim.Y.b, tm('you', sim.Y.b, s.yb), s.yw); sway(this.W, ti);
+    const eye0 = F('eye'), ye = Y('eye'), at = Y('at'), to = Y('to'), hand = v.add(at, v.mul(to, -0.70)), end = sim.state === 'won' ? s.over : 0, br = Math.sin(ti * 1.55), eye = v.add(eye0, [0.03 + 0.004 * Math.sin(ti * 0.9), 0.065 + 0.004 * br, 0]);
+    const wn = [0.012 * Math.sin(ti * 0.83 + 1) + 0.006 * Math.sin(ti * 2.1), 0.010 * Math.sin(ti * 0.61) + 0.005 * Math.sin(ti * 1.7 + 2)], k = clamp((s.d - NEAR) / 4), T0 = v.add(ye, [0, -0.16 - 0.10 * k, 0]), T1 = v.add(hand, [0, 0.02, 0]); let tg = v.add(v.lerp(T0, T1, s.gaze), [wn[0] * s.d * 0.4, wn[1] * s.d * 0.4, 0]); if (end) tg = v.lerp(tg, [0.15, 0.35, s.d * 0.9], 0.5 * clamp((end - 0.9) / 1.8) ** 2 * (3 - 2 * clamp((end - 0.9) / 1.8)));
+    const kick = Math.exp(-Math.max(0, (sim.k - 1 + (s.t / DT - sim.k + 1)) - sim.clash) * DT * 9) * (sim.clash >= 0 && s.t / DT >= sim.clash ? 1 : 0), fwd = v.norm(v.sub(tg, eye)), pd = o.pitch || 0; let dir = v.norm([fwd[0] + 0.012 * kick * Math.sin(ti * 60), fwd[1] + pd + 0.02 * kick, fwd[2]]); const roll = 0.012 * Math.sin(ti * 0.5) - 0.05 * clamp(end / 2.5) * (end ? 1 : 0), up = v.norm([Math.sin(roll), Math.cos(roll), 0]), base = asp < 1 ? 60 : 50, fov = base - (base * 0.27) * s.gaze * s.gaze * (3 - 2 * s.gaze); const j = o.jit || [0, 0], r = v.norm(v.cross(dir, up)), u = v.cross(r, dir), h = Math.tan(fov * PI / 360); let look = v.add(eye, dir); if (j[0] || j[1]) look = v.add(v.add(look, v.mul(r, j[0] * h * asp)), v.mul(u, j[1] * h));
+    E.lights([{ p: [-1.2, 2.3, s.d - 1.5], c: [0.78, 0.86, 1.0], i: 2.2, r: 9 }, { p: [0.9, 1.3, s.d - 1.3], c: [0.86, 0.90, 1.0], i: 0.8, r: 6 }]);
+    const U = { T: [t, 0, 0, 0], SUN: SUN, G: [s.gaze, s.lid, end ? clamp(end / 0.25) * (1 - 0.4 * clamp(end / 2)) : sim.state === 'lost' ? 0 : 0, 0], P: this.prints(sim, s) }, K = [0, 0, 0, 0, 0, 0]; const breath = (i, p, dir2, per, off, amp, size) => { const x = ti / per + off, f = x - Math.floor(x), e = f * per; U['B' + i] = e < 1.9 ? [...v.add(p, [dir2[0] * e * 0.24 - 0.07 * e, 0.05 * e + dir2[1] * e, dir2[2] * (0.05 + 0.30 * (1 - Math.exp(-e * 2.2)))]), size + 0.10 * e] : [0, -50, 0, 1]; K[i] = e < 1.9 ? amp * clamp(e / 0.15) * (1 - clamp(e / 1.9)) ** 1.3 : 0; };
+    const ym = v.add(ye, [0, -0.075, -0.05]); breath(0, ym, [-0.35, -0.03, -1], 2.7, 0.1, 0.30, 0.045); breath(1, ym, [-0.55, -0.02, -1], 2.7, 0.2, 0.20, 0.04); const live = sim.state === 'won' ? 1 - clamp(end / 2) : 1; breath(2, v.add(eye, [0, -0.16, 0.10]), [-0.25, -0.10, 1], 3.2, 0.4, 0.07 * live, 0.05); breath(3, v.add(eye, [0.02, -0.17, 0.12]), [-0.35, -0.12, 1], 3.2, 0.3, 0.05 * live, 0.05); U.B4 = Z4; U.B5 = Z4;
+    const cs = (s.t / DT - sim.clash) * DT; let C = [0, -50, 0]; if (sim.clash >= 0 && cs >= 0 && cs < 0.7) C = sim.spark; const lunge = sim.Y.a === 'thrust' ? s.yt - 0.30 : sim.F.a === 'strike' ? s.ft - 0.74 : -1, mine = sim.Y.a === 'thrust'; U.C = [...C, sim.clash >= 0 ? cs : -1]; U.D = lunge >= 0 && lunge < 1.4 ? [mine ? -0.14 : 0.14, 0.05, mine ? s.d - 0.95 : 0.85, lunge] : [0, -50, 0, -1]; U.K0 = K.slice(0, 4); U.K1 = [K[4], K[5], 0, mine ? -1 : 1];
+    if (o.nofx !== 1) E.setFx([{ type: 'shader', name: 'air', stage: 'hdr', uniforms: Object.fromEntries(Object.entries(U).map(([a, x]) => [a, { value: x }])), fragment_wgsl: code }, { type: 'shader', name: 'lids', uniforms: { G: { value: [0, s.lid, 0, t] } }, fragment_wgsl: lids }]);
+    E.camera(eye, look, up, fov); await E.frame(1 + t); return { eye, at: look, fov, hand, ye };
+  }
+  prints(sim, s) { const W = this.tr.you.walk, st = W.dist / 2, a = W.steps[0], z0 = (sim.start - s.d) / W.dist - s.ph; return [sim.start - st * 0.5 - (a[4] || 0), st, s.d + 0.12, 0.085]; }
+}

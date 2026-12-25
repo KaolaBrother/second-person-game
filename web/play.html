@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第二人称游戏</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+canvas{pointer-events:none}
+#note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#e9eef3;font:500 20px/1.7 "PingFang SC","Noto Sans SC",system-ui,sans-serif;letter-spacing:.08em;text-align:center;text-shadow:0 2px 14px #000;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas><canvas id="hud"></canvas><div id="note">正在载入</div>
+<script type="module" src="./src/play.js"></script>
+</body>
+</html>

@@ -10,22 +10,50 @@ You control yourself, but you only see yourself through your opponent's eyes. Th
 | **甩掉你自己 · Shake Yourself Off**（追车 · car chase） | 后面的警车 · the police car behind you | 开得越好，越看不见自己 · the better you drive, the less you see of yourself |
 | **最后一眼 · Last Look**（决斗 · sword duel） | 要杀你的剑客 · the swordsman trying to kill you | 赢的那一刻，画面黑了 · the moment you win, the screen goes dark |
 
-> **正在制作，可玩版本还没放上来。** In development. The playable build is not here yet.
+![盲区](web/assets/cover/stealth.jpg)
+
+三个游戏都能玩，画面由自研三维引擎实时渲染。All three are playable and rendered live in the browser by our own 3D engine.
 
 ## 本地运行 · Run it locally
 
-启动命令会和可玩版本一起补在这里。需要支持 WebGPU 的浏览器，例如新版 Chrome。
+需要 git、Node.js 20.19 以上、npm，以及支持 WebGPU 的浏览器，例如新版 Chrome 或 Edge。下载约 60 MB。
 
-The run command will be added here together with the playable build. You will need a browser with WebGPU, such as a current Chrome.
+You need git, Node.js 20.19 or newer, npm, and a browser with WebGPU, such as a current Chrome or Edge. The download is about 60 MB.
+
+```sh
+git clone https://github.com/KaolaBrother/second-person-game.git
+cd second-person-game
+npm install
+npm start
+```
+
+打开 <http://localhost:8080>，选一个游戏。按 `Ctrl+C` 停止。端口被占用时用 `PORT=9000 npm start`。直接双击 `index.html` 打不开，必须通过上面的命令。
+
+Open <http://localhost:8080> and pick a game. `Ctrl+C` stops the server. If the port is taken, use `PORT=9000 npm start`. Opening `index.html` as a file does not work.
+
+## 按键 · Controls
+
+| 游戏 · Game | 按键 · Keys |
+|---|---|
+| 盲区 · Blind Spot | `W` `A` `S` `D` 或方向键走动，按住 `Shift` 快走（有声响），`E` 拿文件 · `WASD` or arrows to move, hold `Shift` to walk fast (makes noise), `E` to take the file |
+| 甩掉你自己 · Shake Yourself Off | `W` 油门，`S` 刹车，`A` `D` 方向，空格手刹；方向键也行 · `W` gas, `S` brake, `A` `D` steer, `Space` handbrake; arrows work too |
+| 最后一眼 · Last Look | `W` `S` 进退，`K`、右键或左 `Shift` 格挡，`J`、左键或空格出剑 · `W` `S` step, `K`, right mouse or left `Shift` to block, `J`, left mouse or `Space` to strike |
+| 都能用 · Everywhere | 任意键开始，`R` 重来，`Esc` 回到选择页 · any key starts, `R` restarts, `Esc` returns to the menu |
+
+怎么赢 · How to win:
+
+- **盲区**：走到走廊尽头拿文件。守卫的手电照不到你，你就看不见自己，只能听脚步声。跟在他背后走，他要回头时躲进墙上的凹处，等他走过去再出来。被看清就输了。Reach the end of the corridor and take the file. While the guard's torch misses you, you cannot see yourself and have only your footsteps. Follow behind him, hide in a recess in the wall before he turns back, and come out once he has passed. Being seen clearly loses.
+- **甩掉你自己**：开橙色的车，用手刹过弯拉开距离，直到警车再也看不见你。You drive the orange car. Use the handbrake in corners and pull away until the police car loses sight of you.
+- **最后一眼**：对手的目光从你的眼睛移到你的手，就是要出剑了。先格挡，再抢先一步。When his gaze drops from your eyes to your hand, he is about to strike. Block, then strike first.
 
 ## 部署 · Deploy
 
-游戏会是纯静态网站，没有后端：把网站目录传到任意静态托管就行。必须用 HTTPS，浏览器只在 HTTPS 页面和 `localhost` 上开启 WebGPU。具体步骤会和可玩版本一起补上。
+它是纯静态网站，没有后端。`npm run build` 会生成 `dist/`，把里面的内容传到任意静态托管就行，放在子目录里也能跑。必须用 HTTPS。步骤见 [docs/deployment.md](docs/deployment.md)。
 
-The games will be one static website with no backend: upload the site folder to any static host. Serve it over HTTPS, because browsers only turn WebGPU on for HTTPS pages and `localhost`. The exact steps will be added with the playable build.
+It is a static site with no backend. `npm run build` writes `dist/`; upload its contents to any static host, also under a subfolder. HTTPS is required. See [docs/deployment.md](docs/deployment.md).
 
 ## 许可 · License
 
-源码公开，非商业用途免费，商业使用须经作者授权。
+源码公开，非商业用途免费，商业使用须经作者授权。第三方素材各有自己的许可，见 [THIRD_PARTY.md](THIRD_PARTY.md)。
 
-[PolyForm Noncommercial 1.0.0](LICENSE). Free for noncommercial use. Commercial use needs the author's permission.
+[PolyForm Noncommercial 1.0.0](LICENSE). Free for noncommercial use. Commercial use needs the author's permission. Third-party assets keep their own licenses, listed in [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -1,0 +1,8 @@
+{
+  "name": "@vrpai/web-engine",
+  "version": "1.2.0",
+  "revision": "04e09e3405055f7a652b5f98aeaa7d03d44b7a90",
+  "tarball": "vrpai-web-engine-1.2.0.tgz",
+  "tarball_sha256": "7f8f593d041a9703a3a9dce7f45641a93d885808f15af2d897377ea03dcb5c25",
+  "wasm_sha256": "f37cfac2dc7e81abe4ff06318aaf5e2dc5948881dc4bb874114d724c879a133d"
+}
